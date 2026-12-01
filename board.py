@@ -22,18 +22,45 @@ class Board:
             return True
 
     def checkForWin(self):
-        if self.grid[0][0] == "X" and self.grid[1][0] == "X" and self.grid[2][0] == "X":
-            self.gameWon = True
-            return True
-        if self.grid[0][0] == "X" and self.grid[0][1] == "X" and self.grid[0][2] == "X":
-            self.gameWon = True
-            return True
-        if self.grid[0][0] == "X" and self.grid[1][1] == "X" and self.grid[2][2] == "X":
-            self.gameWon = True
-            return True
-        if self.grid[0][1] == "O" and self.grid[1][1] == "O" and self.grid[2][1] == "O":
-            self.gameWon = True
-            return True
+        for (let i = 0; i < 3; i++) {
+        // Row check
+            if (
+            board[i][0] !== ' ' &&
+            board[i][0] === board[i][1] &&
+            board[i][1] === board[i][2]
+            ) {
+            return board[i][0];
+            }
+
+            // Column check
+            if (
+            board[0][i] !== ' ' &&
+            board[0][i] === board[1][i] &&
+            board[1][i] === board[2][i]
+            ) {
+            return board[0][i];
+            }
+        }
+
+        // Check top-left to bottom-right diagonal
+        if (
+            board[0][0] !== ' ' &&
+            board[0][0] === board[1][1] &&
+            board[1][1] === board[2][2]
+        ) {
+            return board[0][0];
+        }
+
+        // Check top-right to bottom-left diagonal
+        if (
+            board[0][2] !== ' ' &&
+            board[0][2] === board[1][1] &&
+            board[1][1] === board[2][0]
+        ) {
+            return board[0][2];
+        }
+
+        return null; // No winner found
                  
     def check_for_draw(self):
         return True
