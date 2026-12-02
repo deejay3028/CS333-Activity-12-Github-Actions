@@ -1,4 +1,4 @@
-class self.grid:
+class Board:
     def __init__(self):
         self.grid = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
         self.player = 'X'
