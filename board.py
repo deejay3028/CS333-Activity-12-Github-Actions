@@ -1,7 +1,7 @@
 class Board:
     def __init__(self):
         self.grid = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
-        self.player = 'X'
+        self.player = "X"
         self.gameWon = False
 
     def move(self, x, y):
@@ -25,18 +25,18 @@ class Board:
         for i in range(3):
             # Check rows
             if self.grid[i][0] != "" and self.grid[i][0] == self.grid[i][1] == self.grid[i][2]:
-                return self.grid[i][0]
+                return True
             # Check columns
             if self.grid[0][i] != "" and self.grid[0][i] == self.grid[1][i] == self.grid[2][i]:
-                return self.grid[0][i]
+                return True
 
             # Check diagonals
             if self.grid[0][0] != "" and self.grid[0][0] == self.grid[1][1] == self.grid[2][2]:
-                return self.grid[0][0]
+                return True
             if self.grid[0][2] != "" and self.grid[0][2] == self.grid[1][1] == self.grid[2][0]:
-                return self.grid[0][2]
+                return True
 
-        return None
+        return False
                  
     def check_for_draw(self):
         return True
