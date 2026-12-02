@@ -1,4 +1,4 @@
-class Board:
+class self.grid:
     def __init__(self):
         self.grid = [[' ',' ',' '],[' ',' ',' '],[' ',' ',' ']]
         self.player = 'X'
@@ -24,17 +24,17 @@ class Board:
     def checkForWin(self):
         for i in range(3):
             # Check rows
-            if board[i][0] != "" and board[i][0] == board[i][1] == board[i][2]:
-                return board[i][0]
+            if self.grid[i][0] != "" and self.grid[i][0] == self.grid[i][1] == self.grid[i][2]:
+                return self.grid[i][0]
             # Check columns
-            if board[0][i] != "" and board[0][i] == board[1][i] == board[2][i]:
-                return board[0][i]
+            if self.grid[0][i] != "" and self.grid[0][i] == self.grid[1][i] == self.grid[2][i]:
+                return self.grid[0][i]
 
             # Check diagonals
-            if board[0][0] != "" and board[0][0] == board[1][1] == board[2][2]:
-                return board[0][0]
-            if board[0][2] != "" and board[0][2] == board[1][1] == board[2][0]:
-                return board[0][2]
+            if self.grid[0][0] != "" and self.grid[0][0] == self.grid[1][1] == self.grid[2][2]:
+                return self.grid[0][0]
+            if self.grid[0][2] != "" and self.grid[0][2] == self.grid[1][1] == self.grid[2][0]:
+                return self.grid[0][2]
 
         return None
                  
