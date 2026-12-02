@@ -51,7 +51,7 @@ class TestBoard(unittest.TestCase):
         
     def test_check_for_win_row2(self):
         self.my_board.move(0, 1) #X
-        self.my_board.move(0, 1) #O
+        self.my_board.move(1, 0) #O
         self.my_board.move(1, 1) #X
         self.my_board.move(0, 2) #O
         self.my_board.move(2, 1) #X
@@ -61,7 +61,7 @@ class TestBoard(unittest.TestCase):
         self.my_board.move(0, 2) #X
         self.my_board.move(0, 1) #O
         self.my_board.move(1, 2) #X
-        self.my_board.move(0, 2) #O
+        self.my_board.move(0, 0) #O
         self.my_board.move(2, 2) #X
         self.assertTrue(self.my_board.checkForWin())
 

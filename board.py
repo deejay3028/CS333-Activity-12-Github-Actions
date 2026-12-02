@@ -25,16 +25,21 @@ class Board:
         for i in range(3):
             # Check rows
             if self.grid[i][0] != ' ' and self.grid[i][0] == self.grid[i][1] == self.grid[i][2]:
+                self.gameWon = True
                 return True
             # Check columns
             if self.grid[0][i] != ' ' and self.grid[0][i] == self.grid[1][i] == self.grid[2][i]:
+                self.gameWon = True
                 return True
 
             # Check diagonals
             if self.grid[0][0] != ' ' and self.grid[0][0] == self.grid[1][1] == self.grid[2][2]:
+                self.gameWon = True
                 return True
             if self.grid[0][2] != ' ' and self.grid[0][2] == self.grid[1][1] == self.grid[2][0]:
+                self.gameWon = True
                 return True
+
 
         return False
                  
