@@ -24,16 +24,16 @@ class Board:
     def checkForWin(self):
         for i in range(3):
             # Check rows
-            if self.grid[i][0] != "" and self.grid[i][0] == self.grid[i][1] == self.grid[i][2]:
+            if self.grid[i][0] != ' ' and self.grid[i][0] == self.grid[i][1] == self.grid[i][2]:
                 return True
             # Check columns
-            if self.grid[0][i] != "" and self.grid[0][i] == self.grid[1][i] == self.grid[2][i]:
+            if self.grid[0][i] != ' ' and self.grid[0][i] == self.grid[1][i] == self.grid[2][i]:
                 return True
 
             # Check diagonals
-            if self.grid[0][0] != "" and self.grid[0][0] == self.grid[1][1] == self.grid[2][2]:
+            if self.grid[0][0] != ' ' and self.grid[0][0] == self.grid[1][1] == self.grid[2][2]:
                 return True
-            if self.grid[0][2] != "" and self.grid[0][2] == self.grid[1][1] == self.grid[2][0]:
+            if self.grid[0][2] != ' ' and self.grid[0][2] == self.grid[1][1] == self.grid[2][0]:
                 return True
 
         return False
